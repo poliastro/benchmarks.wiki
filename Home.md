@@ -1,10 +1,10 @@
 _(Adapted from https://docs.google.com/document/d/1AoPBAbD8DiDVEM6HuOtPKekN3phtcCF4Qk6pxZ0ID-w/edit_)
 
-_Note: asv does have documentation [here](http://asv.readthedocs.io/) but the present document are just some quick instructions on getting set up with asv for astropy. Please help make this document clearer, as we can then eventually put it in the Astropy docs!_
+_Note: asv does have documentation [here](http://asv.readthedocs.io/) but the present document are just some quick instructions on getting set up with asv for poliastro. Please help make this document clearer, as we can then eventually put it in the poliastro docs!_
 
 ## Getting set up
 
-Before you can run the Astropy benchmarks with asv you need to install asv:
+Before you can run the poliastro benchmarks with asv you need to install asv:
 
 ```
 pip install asv
@@ -13,44 +13,44 @@ pip install asv
 and clone the benchmarks repository:
 
 ```
-git clone git@github.com:astropy/astropy-benchmarks.git
-cd astropy-benchmarks
+git clone git@github.com:poliastro/poliastro-benchmarks.git
+cd poliastro-benchmarks
 ```
 
 ## Writing benchmarks
 
-Benchmarks are written as Python functions which are stored inside the `benchmarks` directory. This directory should contain one file per astropy sub-package, e.g. `time_coordinates.py` or `time_table.py`. Benchmarks should be kept as simple as absolutely possible, in many cases a single line.
+Benchmarks are written as Python functions which are stored inside the `benchmarks` directory. This directory should contain one file per poliastro sub-package. Benchmarks should be kept as simple as absolutely possible, in many cases a single line.
 
 ## Trying out benchmarks
 
-The easiest/fastest way to try out the benchmarks is to make sure you have astropy installed (either properly installed or just in ‘develop’ mode), then run:
+The easiest/fastest way to try out the benchmarks is to make sure you have poliastro installed (either properly installed or just in ‘develop’ mode), then run:
 
 ```
 asv dev
 ```
 
-This will run the benchmarks against the local astropy version and will do some basic timing, but the timing will not be very accurate, because this only runs each benchmark once instead of taking an average of many runs. Nevertheless, this is the first step to make sure things are running correctly and can still give order of magnitude timings.
+This will run the benchmarks against the local poliastro version and will do some basic timing, but the timing will not be very accurate, because this only runs each benchmark once instead of taking an average of many runs. Nevertheless, this is the first step to make sure things are running correctly and can still give order of magnitude timings.
 
 ## Running asv properly
 
-To run asv on the latest commit in the upstream astropy master, you can do:
+To run asv on the latest commit in the upstream poliastro master, you can do:
 
 ```
 asv run
 ```
 
-This will set up a temporary environment in which astropy will be installed, and the benchmark functions will be run multiple times and averaged to get accurate timings. The results from this will be saved into a `results/<machine-name>` directory, which will store one file per commit (or more than one file if the tests are set up to run for multiple python or numpy versions, which they are not configured to do by default for Astropy).
+This will set up a temporary environment in which poliastro will be installed, and the benchmark functions will be run multiple times and averaged to get accurate timings. The results from this will be saved into a `results/<machine-name>` directory, which will store one file per commit (or more than one file if the tests are set up to run for multiple python or numpy versions, which they are not configured to do by default for poliastro).
 
 Now in practice when using asv locally you will probably want to be comparing the latest master to your latest developer version to see if the changes you are making are improving things or making things worse. So we should switch from using the upstream repository to the repository on your computer. To do this, edit the `asv.conf.json` file and find the following section:
 
 ```
     // The git URL to the project being tested. Comment the first line
     // and uncomment and edit the second if you are testing local changes.
-    "repo": "https://github.com/astropy/astropy.git",
+    "repo": "https://github.com/poliastro/poliastro.git",
     //"repo": "/your/local/repository/”,
 ```
 
-Comment out the first "repo" line and uncomment the second, replacing the path with the absolute path to your local clone of Astropy. Then run e.g.
+Comment out the first "repo" line and uncomment the second, replacing the path with the absolute path to your local clone of poliastro. Then run e.g.
 
 ```
 asv run 827f322b^!
@@ -76,7 +76,7 @@ You can combine this with the syntax above to run the benchmarks for a specific 
 asv run --bench CsvFloat 827f322b^!
 ```
 
-## Comparing results in your branch to astropy master
+## Comparing results in your branch to poliastro master
 
 Once you have run the tests for more than one commit, you can compare these using e.g.:
 
@@ -121,4 +121,4 @@ By default this would run all commits that haven’t already been run, but the t
 
 Make sure that at the end of each cron job you commit the results to the repository and publish a new version of the website. Also assume that other people may be running the benchmarks, and therefore you will need to pull from the benchmarks repo before pushing.
 
-We have a [cron.sh](https://github.com/astropy/astropy-benchmarks/blob/master/cron.sh) file in the astropy-benchmarks repo that can do the above, though please double check it before using it!
+We have a [cron.sh](https://github.com/poliastro/poliastro-benchmarks/blob/master/cron.sh) file in the poliastro-benchmarks repo that can do the above, though please double check it before using it!
